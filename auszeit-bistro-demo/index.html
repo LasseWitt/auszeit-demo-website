@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auszeit Bistro – Sankt Michaelisdonn</title>
+<style>
+  :root {
+    --bg:     #111;
+    --bg2:    #1a1a1a;
+    --card:   #1e1e1e;
+    --gold:   #c9a84c;
+    --gold2:  #e8c97a;
+    --cream:  #f5f0e8;
+    --text:   #e0d8c8;
+    --text2:  #9a8870;
+    --border: #2a2a2a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Georgia',serif; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(17,17,17,0.96); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px;
+  }
+  .nav-logo { font-size:18px; font-weight:700; color:var(--gold); letter-spacing:1.5px; }
+  .nav-links { display:flex; gap:28px; }
+  .nav-links a {
+    color:var(--text2); text-decoration:none; font-size:13px;
+    font-family:'Segoe UI',sans-serif; letter-spacing:0.8px;
+    transition:color .2s; text-transform:uppercase;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-cta {
+    background:var(--gold); color:#111; padding:9px 22px; border-radius:3px;
+    font-size:12px; font-weight:700; text-decoration:none;
+    font-family:'Segoe UI',sans-serif; letter-spacing:0.8px; text-transform:uppercase;
+    transition:background .2s;
+  }
+  .nav-cta:hover { background:var(--gold2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh;
+    background:linear-gradient(160deg, #0a0a0a 0%, #16120a 55%, #0d0d0d 100%);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center; padding:100px 24px 60px;
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-eyebrow {
+    font-size:11px; letter-spacing:5px; color:var(--gold);
+    text-transform:uppercase; font-family:'Segoe UI',sans-serif; margin-bottom:28px;
+  }
+  .hero-circle {
+    width:160px; height:160px; border-radius:50%;
+    border:1px solid rgba(201,168,76,0.5);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    margin:0 auto 36px; position:relative;
+  }
+  .hero-circle::before {
+    content:'Anno 2020';
+    position:absolute; top:-10px;
+    background:var(--bg); padding:0 12px;
+    font-size:10px; color:var(--text2);
+    letter-spacing:3px; font-family:'Segoe UI',sans-serif; text-transform:uppercase;
+  }
+  .hero-circle-inner { font-size:13px; color:var(--gold); letter-spacing:2px; font-family:'Segoe UI',sans-serif; }
+  .hero-title { font-size:clamp(52px,10vw,88px); font-weight:400; color:var(--cream); letter-spacing:3px; line-height:1; }
+  .hero-subtitle { font-size:clamp(20px,4vw,32px); color:var(--gold); letter-spacing:10px; margin-top:6px; font-style:italic; }
+  .hero-line { width:48px; height:1px; background:var(--gold); margin:32px auto; }
+  .hero-tagline { font-size:13px; color:var(--text2); letter-spacing:2px; font-family:'Segoe UI',sans-serif; text-transform:uppercase; margin-bottom:48px; }
+  .hero-btn {
+    display:inline-block;
+    border:1px solid var(--gold); color:var(--gold);
+    padding:14px 42px; border-radius:3px; font-size:12px; font-weight:700;
+    text-decoration:none; font-family:'Segoe UI',sans-serif;
+    letter-spacing:2px; text-transform:uppercase;
+    transition:all .25s;
+  }
+  .hero-btn:hover { background:var(--gold); color:#111; }
+
+  /* ── INFO BAR ── */
+  .infobar {
+    background:var(--bg2);
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    padding:48px 32px;
+  }
+  .infobar-inner {
+    max-width:1080px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:36px;
+  }
+  .info-col { text-align:center; }
+  .info-label {
+    font-size:10px; color:var(--gold); text-transform:uppercase;
+    letter-spacing:3px; font-family:'Segoe UI',sans-serif; margin-bottom:12px;
+  }
+  .info-value { font-size:14px; color:var(--text2); line-height:1.8; font-family:'Segoe UI',sans-serif; }
+  .info-value strong { color:var(--text); }
+  .info-value a { color:var(--gold); text-decoration:none; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding:88px 32px; max-width:1080px; margin:0 auto; }
+  .section-full { padding:88px 32px; background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .section-full-inner { max-width:1080px; margin:0 auto; }
+  .section-label { font-size:10px; color:var(--gold); letter-spacing:4px; text-transform:uppercase; font-family:'Segoe UI',sans-serif; text-align:center; margin-bottom:10px; }
+  .section-title { font-size:clamp(26px,4vw,40px); text-align:center; color:var(--cream); font-weight:400; }
+  .section-rule { width:44px; height:1px; background:var(--gold); margin:20px auto 56px; }
+
+  /* ── MENU ── */
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; }
+  .menu-card { background:var(--card); border:1px solid var(--border); border-radius:2px; }
+  .menu-card-head {
+    padding:18px 22px; border-bottom:1px solid var(--border);
+    background:linear-gradient(135deg,#1a1710,#201d10);
+  }
+  .menu-card-title { font-size:13px; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; font-family:'Segoe UI',sans-serif; }
+  .menu-card-sub { font-size:11px; color:var(--text2); font-family:'Segoe UI',sans-serif; margin-top:3px; }
+  .menu-list { padding:8px 0; }
+  .menu-row {
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:10px 22px; border-bottom:1px solid rgba(255,255,255,0.03); gap:16px;
+  }
+  .menu-row:last-child { border-bottom:none; }
+  .menu-row-name { font-size:13px; color:var(--text); font-family:'Segoe UI',sans-serif; flex:1; line-height:1.4; }
+  .menu-row-name small { display:block; font-size:11px; color:var(--text2); margin-top:2px; }
+  .menu-row-price { font-size:13px; color:var(--gold); white-space:nowrap; font-family:'Segoe UI',sans-serif; }
+  .menu-note { padding:10px 22px; font-size:11px; color:var(--text2); font-family:'Segoe UI',sans-serif; font-style:italic; border-top:1px solid var(--border); }
+
+  /* ── LIEFERSERVICE ── */
+  .liefer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-bottom:48px; }
+  .liefer-card { background:var(--card); border:1px solid var(--border); border-radius:2px; padding:32px 24px; text-align:center; }
+  .liefer-card.featured { border-color:var(--gold); background:linear-gradient(135deg,#1a1710,#201e10); }
+  .liefer-zone { font-size:10px; color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-family:'Segoe UI',sans-serif; margin-bottom:14px; }
+  .liefer-price { font-size:32px; color:var(--cream); font-weight:300; margin-bottom:10px; font-family:'Segoe UI',sans-serif; }
+  .liefer-price span { font-size:14px; color:var(--gold); }
+  .liefer-detail { font-size:12px; color:var(--text2); line-height:1.7; font-family:'Segoe UI',sans-serif; }
+  .liefer-detail strong { color:var(--text); }
+  .liefer-cta {
+    display:block; text-align:center;
+    background:var(--gold); color:#111; padding:18px 48px; border-radius:3px;
+    font-size:13px; font-weight:700; text-decoration:none;
+    font-family:'Segoe UI',sans-serif; letter-spacing:1.5px; text-transform:uppercase;
+    transition:background .2s; width:fit-content; margin:0 auto;
+  }
+  .liefer-cta:hover { background:var(--gold2); }
+
+  /* ── BEWERTUNGEN ── */
+  .rating-summary { display:flex; gap:32px; align-items:center; margin-bottom:48px; flex-wrap:wrap; }
+  .rating-big { text-align:center; }
+  .rating-num { font-size:64px; font-weight:300; color:var(--gold); font-family:'Segoe UI',sans-serif; line-height:1; }
+  .rating-stars { font-size:18px; color:var(--gold); letter-spacing:2px; margin:6px 0; }
+  .rating-count { font-size:11px; color:var(--text2); font-family:'Segoe UI',sans-serif; text-transform:uppercase; letter-spacing:2px; }
+  .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .review-card { background:var(--card); border:1px solid var(--border); border-radius:2px; padding:26px; }
+  .review-stars { color:var(--gold); font-size:13px; letter-spacing:2px; margin-bottom:14px; }
+  .review-text { font-size:13px; color:var(--text2); line-height:1.75; font-family:'Segoe UI',sans-serif; font-style:italic; margin-bottom:18px; }
+  .review-author { font-size:12px; color:var(--text); font-family:'Segoe UI',sans-serif; font-weight:600; }
+  .review-date { font-size:11px; color:var(--text2); font-family:'Segoe UI',sans-serif; }
+
+  /* ── KONTAKT ── */
+  .kontakt-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .kontakt-block { margin-bottom:28px; }
+  .kontakt-label { font-size:10px; color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-family:'Segoe UI',sans-serif; margin-bottom:8px; }
+  .kontakt-value { font-size:15px; color:var(--text); line-height:1.8; font-family:'Segoe UI',sans-serif; }
+  .kontakt-value a { color:var(--gold); text-decoration:none; }
+  .map-box {
+    background:var(--card); border:1px solid var(--border); border-radius:2px;
+    height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  }
+  .map-label { font-size:12px; color:var(--text2); font-family:'Segoe UI',sans-serif; text-align:center; line-height:1.7; }
+  .map-link {
+    display:inline-block; border:1px solid var(--gold); color:var(--gold);
+    padding:10px 24px; border-radius:3px; font-size:11px; font-weight:700;
+    text-decoration:none; font-family:'Segoe UI',sans-serif;
+    letter-spacing:1.5px; text-transform:uppercase; transition:all .2s;
+  }
+  .map-link:hover { background:var(--gold); color:#111; }
+
+  /* ── FOOTER ── */
+  footer {
+    background:#0a0a0a; border-top:1px solid var(--border);
+    padding:48px 32px; text-align:center;
+  }
+  .footer-logo { font-size:20px; color:var(--gold); letter-spacing:2px; margin-bottom:8px; }
+  .footer-info { font-size:12px; color:var(--text2); font-family:'Segoe UI',sans-serif; line-height:1.8; margin-bottom:24px; }
+  .footer-links { display:flex; gap:24px; justify-content:center; flex-wrap:wrap; margin-bottom:24px; }
+  .footer-links a { font-size:11px; color:var(--text2); text-decoration:none; font-family:'Segoe UI',sans-serif; text-transform:uppercase; letter-spacing:1px; transition:color .2s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-copy { font-size:11px; color:#3a3a3a; font-family:'Segoe UI',sans-serif; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:768px) {
+    nav { padding:12px 20px; }
+    .nav-links { display:none; }
+    .kontakt-grid { grid-template-columns:1fr; }
+    .hero-title { font-size:52px; }
+    .hero-circle { width:130px; height:130px; }
+    .section { padding:64px 20px; }
+    .section-full { padding:64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Auszeit Bistro</div>
+  <div class="nav-links">
+    <a href="#speisekarte">Speisekarte</a>
+    <a href="#lieferservice">Lieferservice</a>
+    <a href="#bewertungen">Bewertungen</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <a href="tel:048538815959" class="nav-cta">Jetzt bestellen</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Bistro &amp; Lieferservice</div>
+  <div class="hero-circle">
+    <div class="hero-circle-inner">A</div>
+  </div>
+  <div class="hero-title">Auszeit</div>
+  <div class="hero-subtitle">Bistro</div>
+  <div class="hero-line"></div>
+  <div class="hero-tagline">Pizza &nbsp;&middot;&nbsp; Burger &nbsp;&middot;&nbsp; Pasta &nbsp;&middot;&nbsp; Lieferservice</div>
+  <a href="#speisekarte" class="hero-btn">Zur Speisekarte</a>
+</div>
+
+<!-- INFO BAR -->
+<div class="infobar">
+  <div class="infobar-inner">
+    <div class="info-col">
+      <div class="info-label">Öffnungszeiten</div>
+      <div class="info-value"><strong>Di – So</strong><br>12:00 – 14:30 Uhr<br>17:00 – 22:00 Uhr<br><em style="font-size:12px">Montag Ruhetag</em></div>
+    </div>
+    <div class="info-col">
+      <div class="info-label">Lieferservice</div>
+      <div class="info-value"><strong>17:00 – 22:00 Uhr</strong><br>Bestellannahme bis 21:30<br>Kostenlose Lieferung im Ort</div>
+    </div>
+    <div class="info-col">
+      <div class="info-label">Telefon</div>
+      <div class="info-value"><strong><a href="tel:048538815959">04853 8815959</a></strong><br><a href="tel:048538815958">04853 8815958</a></div>
+    </div>
+    <div class="info-col">
+      <div class="info-label">Adresse</div>
+      <div class="info-value"><strong>Schwarzer Weg 1</strong><br>25693 Sankt Michaelisdonn<br>Am Bahnhof / ZOB</div>
+    </div>
+  </div>
+</div>
+
+<!-- SPEISEKARTE -->
+<div class="section" id="speisekarte">
+  <div class="section-label">Was wir anbieten</div>
+  <div class="section-title">Speisekarte</div>
+  <div class="section-rule"></div>
+
+  <div class="menu-grid">
+
+    <!-- PIZZA -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Pizza &amp; Calzone</div>
+        <div class="menu-card-sub">26 cm / 32 cm &mdash; alle mit Tomatensauce &amp; Käse</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Margherita</span><span class="menu-row-price">9,00 / 11,30 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Texas<small>Hackfleisch, Mais, Paprika, Sauce Hollandaise</small></span><span class="menu-row-price">11,40 / 14,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Prosciutto<small>Gekochter Schinken</small></span><span class="menu-row-price">9,20 / 11,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Salami</span><span class="menu-row-price">9,20 / 11,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Funghi<small>Frische Pilze</small></span><span class="menu-row-price">9,20 / 11,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Hawaii<small>Schinken &amp; Ananas</small></span><span class="menu-row-price">10,50 / 13,20 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Pizza Auszeit<small>Putenbruststreifen, Mais, Brokkoli, Sauce Hollandaise</small></span><span class="menu-row-price">11,40 / 14,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Döner<small>Dönerfleisch, Zwiebeln, Sauce Hollandaise</small></span><span class="menu-row-price">11,30 / 14,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chicken<small>Chicken Crossies, Sauce Hollandaise</small></span><span class="menu-row-price">11,30 / 14,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Vegetaria<small>Verschiedene Gemüsesorten</small></span><span class="menu-row-price">10,90 / 13,60 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Calzone Speziale<small>Salami, Schinken &amp; Pilze</small></span><span class="menu-row-price">11,30 / 14,50 €</span></div>
+      </div>
+      <div class="menu-note">Extrabelag: +2,00 € (26 cm) / +2,50 € (32 cm)</div>
+    </div>
+
+    <!-- BURGER -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Burger</div>
+        <div class="menu-card-sub">Mit Briochebrötchen &amp; hausgemachter Burgersauce</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Hamburger<small>160 g Rindfleisch, Salat, Tomaten, Zwiebeln</small></span><span class="menu-row-price">8,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Cheeseburger<small>160 g Rindfleisch, Käse, Salat, Tomaten</small></span><span class="menu-row-price">9,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chili-Cheeseburger<small>160 g Rind, Jalapeños, Chilli-Cheese-Sauce</small></span><span class="menu-row-price">9,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Barbecue-Burger<small>160 g Rind, Bacon, Käse, BBQ-Sauce</small></span><span class="menu-row-price">9,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chicken-Burger<small>Hähnchenbrustfilet, Salat, Tomaten, Zwiebeln</small></span><span class="menu-row-price">9,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Veggie-Burger<small>Veggie-Pattie, Salat, Tomaten, Zwiebeln</small></span><span class="menu-row-price">10,30 €</span></div>
+      </div>
+    </div>
+
+    <!-- PIZZA SNACKS -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Pizza Snacks</div>
+        <div class="menu-card-sub">Mit Käse &amp; Dip nach Wahl</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Classic</span><span class="menu-row-price">6,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Veggie</span><span class="menu-row-price">8,10 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Salame</span><span class="menu-row-price">8,10 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Prosciutto</span><span class="menu-row-price">8,10 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Hawaii<small>Schinken &amp; Ananas</small></span><span class="menu-row-price">8,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chicken<small>Chicken Crossies</small></span><span class="menu-row-price">8,80 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Döner</span><span class="menu-row-price">8,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Hackfleisch</span><span class="menu-row-price">8,90 €</span></div>
+      </div>
+      <div class="menu-note">Weiterer Dip: +2,50 €</div>
+    </div>
+
+    <!-- FLEISCH -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Fleischgerichte</div>
+        <div class="menu-card-sub">Mit Beilage &amp; Beilagensalat</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Hähnchenbrustfilet<small>Kaisergemüse &amp; Sauce Hollandaise</small></span><span class="menu-row-price">15,40 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Schnitzel Wiener Art<small>ca. 250 g</small></span><span class="menu-row-price">13,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Champignon-Schnitzel<small>Champignon-Sahnesauce</small></span><span class="menu-row-price">14,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Sahneschnitzel</span><span class="menu-row-price">14,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Jägerschnitzel<small>Selbstgemachte Jägersauce</small></span><span class="menu-row-price">14,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Zigeunerschnitzel</span><span class="menu-row-price">14,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Putenschnitzel paniert</span><span class="menu-row-price">14,90 €</span></div>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Pasta &amp; Nudeln</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Spaghetti Napoli<small>Tomatensauce</small></span><span class="menu-row-price">10,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Spaghetti Bolognese</span><span class="menu-row-price">11,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Spaghetti Carbonara<small>Schinken, Ei, Sahnesauce</small></span><span class="menu-row-price">11,30 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Makkaroni<small>Hähnchen, Brokkoli, Knoblauch-Sahne</small></span><span class="menu-row-price">12,20 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Brokkoli-Nudelauflauf</span><span class="menu-row-price">12,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Indische Nudelpfanne<small>Putenfleisch, Ananas, Currysauce</small></span><span class="menu-row-price">13,30 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Makkaroni Döner<small>Dönerfleisch, Sauce Hollandaise</small></span><span class="menu-row-price">14,50 €</span></div>
+      </div>
+    </div>
+
+    <!-- INDISCH -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Indische Gerichte</div>
+        <div class="menu-card-sub">Alle mit Basmati-Reis &amp; Beilagensalat</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Chicken Curry<small>Hähnchen in Curry-Sauce nordindischer Art</small></span><span class="menu-row-price">11,80 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chana Masala<small>Kichererbsen, leicht scharf, Amritsar-Art</small></span><span class="menu-row-price">10,90 €</span></div>
+      </div>
+    </div>
+
+    <!-- SALAT -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Salat Bowls</div>
+        <div class="menu-card-sub">Mit Olivenöl oder hausgemachtem Dressing</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Gemischter Salat<small>Gurken, Tomaten, Paprika, Mais, Zwiebeln</small></span><span class="menu-row-price">8,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chef-Salat<small>Mit Käse, Schinken &amp; Ei</small></span><span class="menu-row-price">10,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chicken-Salat<small>Hähnchenbruststreifen</small></span><span class="menu-row-price">11,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Auszeit-Salat<small>Schinken, Champignons, Käse, Thunfisch</small></span><span class="menu-row-price">11,50 €</span></div>
+      </div>
+    </div>
+
+    <!-- VERSCHIEDENES -->
+    <div class="menu-card">
+      <div class="menu-card-head">
+        <div class="menu-card-title">Croques &amp; Verschiedenes</div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-row"><span class="menu-row-name">Bruschetta<small>Tomaten, Zwiebeln, Knoblauch, Basilikum</small></span><span class="menu-row-price">7,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Pizzabrot mit Käse</span><span class="menu-row-price">6,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Currywurst mit Fritten</span><span class="menu-row-price">8,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Chicken Crossies (6 Stück)</span><span class="menu-row-price">7,00 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Bauernfrühstück</span><span class="menu-row-price">12,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Croque Salami</span><span class="menu-row-price">9,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Croque Schinken</span><span class="menu-row-price">9,90 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Croque Hawaii</span><span class="menu-row-price">10,50 €</span></div>
+        <div class="menu-row"><span class="menu-row-name">Croque Döner</span><span class="menu-row-price">13,50 €</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LIEFERSERVICE -->
+<div class="section-full" id="lieferservice">
+  <div class="section-full-inner">
+    <div class="section-label">Wir kommen zu euch</div>
+    <div class="section-title">Lieferservice</div>
+    <div class="section-rule"></div>
+    <div class="liefer-grid">
+      <div class="liefer-card featured">
+        <div class="liefer-zone">Sankt Michaelisdonn</div>
+        <div class="liefer-price"><span>ab </span>12 € <span style="font-size:14px;color:var(--gold)">gratis</span></div>
+        <div class="liefer-detail">Kostenlose Lieferung<br>Mindestbestellwert: <strong>12,00 €</strong></div>
+      </div>
+      <div class="liefer-card">
+        <div class="liefer-zone">bis 5 km ausserorts</div>
+        <div class="liefer-price">+ <span>2 €</span></div>
+        <div class="liefer-detail">Liefergebühr: 2,00 €<br>Mindestbestellwert: <strong>25,00 €</strong></div>
+      </div>
+      <div class="liefer-card">
+        <div class="liefer-zone">5 – 10 km ausserorts</div>
+        <div class="liefer-price">+ <span>3 €</span></div>
+        <div class="liefer-detail">Liefergebühr: 3,00 €<br>Mindestbestellwert: <strong>35,00 €</strong></div>
+      </div>
+      <div class="liefer-card">
+        <div class="liefer-zone">Lieferzeiten</div>
+        <div class="liefer-price" style="font-size:22px;">17 – 22 Uhr</div>
+        <div class="liefer-detail">Bestellannahme bis <strong>21:30 Uhr</strong><br>Auch zur Abholung</div>
+      </div>
+    </div>
+    <a href="tel:048538815959" class="liefer-cta">Jetzt anrufen &mdash; 04853 8815959</a>
+  </div>
+</div>
+
+<!-- BEWERTUNGEN -->
+<div class="section" id="bewertungen">
+  <div class="section-label">Was unsere Gäste sagen</div>
+  <div class="section-title">Bewertungen</div>
+  <div class="section-rule"></div>
+  <div class="rating-summary">
+    <div class="rating-big">
+      <div class="rating-num">4.7</div>
+      <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="rating-count">Google Bewertungen</div>
+    </div>
+    <div class="reviews-grid" style="flex:1;">
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-text">„Bester Lieferservice! Essen lecker und frisch, bestellen schon jahrelang sehr regelmäßig dort."</div>
+        <div class="review-author">Stammkunde</div>
+        <div class="review-date">vor 2 Monaten</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-text">„Das beste Fastfood in der Umgebung! Immer sehr freundlich am Telefon und top Essen!"</div>
+        <div class="review-author">Lisa</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-text">„Essen ist immer 10/10. Sogar zweimal am selben Tag bestellt, um Kollegen zu überzeugen."</div>
+        <div class="review-author">Bohne DCC</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-text">„Wirklich bester Lieferant in der Gegend — Essen, Lieferung und Personal durchweg top."</div>
+        <div class="review-author">Iris W.</div>
+        <div class="review-date">vor 10 Monaten</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div class="section-full" id="kontakt">
+  <div class="section-full-inner">
+    <div class="section-label">Findet uns</div>
+    <div class="section-title">Kontakt &amp; Anfahrt</div>
+    <div class="section-rule"></div>
+    <div class="kontakt-grid">
+      <div>
+        <div class="kontakt-block">
+          <div class="kontakt-label">Adresse</div>
+          <div class="kontakt-value">Schwarzer Weg 1<br>25693 Sankt Michaelisdonn<br><span style="font-size:13px;color:var(--text2)">Direkt am Bahnhof / ZOB</span></div>
+        </div>
+        <div class="kontakt-block">
+          <div class="kontakt-label">Telefon</div>
+          <div class="kontakt-value"><a href="tel:048538815959">04853 8815959</a><br><a href="tel:048538815958" style="font-size:14px;color:var(--text2)">04853 8815958</a></div>
+        </div>
+        <div class="kontakt-block">
+          <div class="kontakt-label">Öffnungszeiten</div>
+          <div class="kontakt-value">Dienstag – Sonntag<br>12:00 – 14:30 Uhr<br>17:00 – 22:00 Uhr<br><span style="font-size:13px;color:var(--text2)">Montag Ruhetag</span></div>
+        </div>
+        <div class="kontakt-block">
+          <div class="kontakt-label">Parken</div>
+          <div class="kontakt-value">Kostenlose Parkplätze vorhanden</div>
+        </div>
+      </div>
+      <div>
+        <div class="map-box">
+          <div class="map-label">Schwarzer Weg 1<br>25693 Sankt Michaelisdonn</div>
+          <a href="https://maps.google.com/?q=Auszeit+Bistro+Sankt+Michaelisdonn" target="_blank" class="map-link">In Google Maps öffnen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Auszeit Bistro</div>
+  <div class="footer-info">
+    Schwarzer Weg 1 &nbsp;&middot;&nbsp; 25693 Sankt Michaelisdonn &nbsp;&middot;&nbsp; <a href="tel:048538815959" style="color:var(--text2);text-decoration:none;">04853 8815959</a>
+  </div>
+  <div class="footer-links">
+    <a href="#speisekarte">Speisekarte</a>
+    <a href="#lieferservice">Lieferservice</a>
+    <a href="#bewertungen">Bewertungen</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#impressum">Impressum</a>
+  </div>
+  <div class="footer-copy">&copy; 2025 Auszeit Bistro &nbsp;&middot;&nbsp; Alle Preise inkl. MwSt. &nbsp;&middot;&nbsp; Karte gültig ab 1. Juli 2025</div>
+</footer>
+
+</body>
+</html>
